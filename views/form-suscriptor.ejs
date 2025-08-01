@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Nuevo Suscriptor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  </head>
+  <body>
+    <div class="container mt-5">
+      <h2>Registrar Nuevo Suscriptor</h2>
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success">Suscriptor registrado correctamente.</div>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+      <% } %>
+      <form action="/suscriptores" method="POST" class="mt-4">
+        <div class="mb-3">
+          <label for="nombre" class="form-label">Nombre</label>
+          <input type="text" class="form-control" id="nombre" name="nombre" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Registrar</button>
+      </form>
+      <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+    </div>
+  </body>
+</html>

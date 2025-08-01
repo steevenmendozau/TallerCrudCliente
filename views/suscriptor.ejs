@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Detalle Suscriptor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container mt-5">
+    <form action="/suscriptores/buscar" method="post" class="row g-3 mb-4">
+      <div class="col-auto">
+        <input type="number" class="form-control" name="id" placeholder="Buscar por ID" required>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </div>
+    </form>
+    <h2>Detalle del Suscriptor</h2>
+    <% if (suscriptor) { %>
+      <ul class="list-group mb-3">
+        <li class="list-group-item"><strong>ID:</strong> <%= suscriptor.id || 'Sin dato' %></li>
+        <li class="list-group-item"><strong>Nombre:</strong> <%= suscriptor.nombre || 'Sin dato' %></li>
+        <li class="list-group-item"><strong>Email:</strong> <%= suscriptor.email || 'Sin dato' %></li>
+        <li class="list-group-item"><strong>Fecha de Registro:</strong> 
+          <% if (suscriptor.fecha_registro) { %>
+            <%= (suscriptor.fecha_registro.toLocaleString ? suscriptor.fecha_registro.toLocaleString() : suscriptor.fecha_registro) %>
+          <% } else { %>
+            Sin dato
+          <% } %>
+        </li>
+      </ul>
+      <% if (suscriptor.Intereses && suscriptor.Intereses.length) { %>
+        <h5>Intereses:</h5>
+        <ul>
+          <% suscriptor.Intereses.forEach(function(interes) { %>
+            <li><%= interes.descripcion %></li>
+          <% }) %>
+        </ul>
+      <% } %>
+    <% } else { %>
+      <div class="alert alert-warning">No se encontró el suscriptor solicitado.</div>
+    <% } %>
+    <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+  </div>
+</body>
+</html>
